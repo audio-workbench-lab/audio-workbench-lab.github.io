@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Audio Workbench Lab compatibility notes.">
+  <title>Audio Workbench Lab — Compatibility Notes</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6fa; color: #172033; font: 16px/1.55 system-ui, sans-serif; }
+    main { max-width: 820px; margin: 48px auto; padding: 34px; background: #fff; border: 1px solid #d8deea; border-radius: 14px; }
+    h1 { margin-top: 0; }
+    h2 { margin-top: 30px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 9px; border: 1px solid #d8deea; text-align: left; vertical-align: top; }
+    th { background: #eef2fb; }
+    .muted { color: #5b667a; }
+    a { color: #2356a8; }
+    @media (max-width: 680px) { main { margin: 0; padding: 24px; border: 0; border-radius: 0; } table { font-size: .9rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/">Audio Workbench Lab</a></p>
+    <h1>Compatibility notes</h1>
+    <p class="muted">Workshop edition 2026.12 · reviewed 11 December 2026</p>
+    <p>This matrix records the maintained development environment for the workshop. The checked-out repository and its lockfiles remain authoritative for a specific revision.</p>
+
+    <h2>Development baseline</h2>
+    <table>
+      <thead><tr><th>Component</th><th>Baseline</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td>macOS</td><td>14 or newer</td><td>Supported development host</td></tr>
+        <tr><td>Ubuntu</td><td>24.04 LTS</td><td>Reference Linux environment</td></tr>
+        <tr><td>Python</td><td>3.12.x</td><td>API, worker, and exercises</td></tr>
+        <tr><td>Node.js</td><td>22 LTS</td><td>Optional dashboard only</td></tr>
+        <tr><td>FFmpeg</td><td>7.x</td><td>Media inspection and conversion</td></tr>
+        <tr><td>Docker</td><td>27 or newer</td><td>Full-profile local services only</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Media formats</h2>
+    <table>
+      <thead><tr><th>Use</th><th>Accepted input</th><th>Working format</th><th>Default limit</th></tr></thead>
+      <tbody>
+        <tr><td>Transcription</td><td>WAV, FLAC, MP3, M4A, OGG, WebM</td><td>Mono 24 kHz PCM WAV</td><td>250 MiB / 120 minutes</td></tr>
+        <tr><td>Speech fixture</td><td>Reviewed text</td><td>Mono 24 kHz PCM WAV</td><td>Offline deterministic output</td></tr>
+        <tr><td>Preview</td><td>Normalized workshop audio</td><td>128 kbps MP3</td><td>Derived artifact</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Local profiles</h2>
+    <p>The lightweight profile uses SQLite, filesystem artifacts, and the offline adapter. It does not require Docker, Node.js, Redis, PostgreSQL, object storage, or provider credentials.</p>
+    <p>The full development profile adds PostgreSQL 16, Redis 7, S3-compatible local storage, integration tests, and the optional dashboard. Development services bind to loopback.</p>
+
+    <h2>Adapter contract</h2>
+    <p>The offline adapter is the default. Hosted adapters use the same idempotent request and result records and are enabled only with separately reviewed configuration. Runtime credentials, recordings, transcripts, and signed URLs are excluded from fixtures and ordinary logs.</p>
+  </main>
+</body>
+</html>
