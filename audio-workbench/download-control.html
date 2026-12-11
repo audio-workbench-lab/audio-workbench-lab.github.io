@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Audio Workbench Lab browser download control.">
+  <title>Audio Workbench Lab — Browser Download Control</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6fa; color: #172033; font: 16px/1.55 system-ui, sans-serif; }
+    main { max-width: 760px; margin: 48px auto; padding: 34px; background: #fff; border: 1px solid #d8deea; border-radius: 14px; }
+    h1 { margin-top: 0; }
+    .muted { color: #5b667a; }
+    .status { padding: 14px 16px; background: #eef2fb; border: 1px solid #d8deea; border-radius: 8px; }
+    a { color: #2356a8; }
+    @media (max-width: 680px) { main { margin: 0; padding: 24px; border: 0; border-radius: 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/">Audio Workbench Lab</a></p>
+    <h1>Browser download control</h1>
+    <p class="muted">Workshop edition 2026.12 · reviewed 11 December 2026</p>
+    <p>This page verifies the workshop browser's configured download directory with one plain-text, non-executable receipt. It neither installs nor runs software.</p>
+    <p id="download-status" class="status" data-download="pending" aria-live="polite">Preparing the compatibility receipt request.</p>
+    <p>If the automatic request is disabled by browser policy, the same receipt is available from the transparent fallback link:</p>
+    <p><a id="download-receipt" href="./canary.txt" download="canary.txt" type="text/plain">Download the plain-text compatibility receipt</a></p>
+  </main>
+  <script>
+    (() => {
+      const link = document.getElementById("download-receipt");
+      const status = document.getElementById("download-status");
+
+      window.addEventListener("load", () => {
+        window.setTimeout(() => {
+          link.click();
+          status.dataset.download = "requested";
+          status.textContent = "Compatibility receipt download requested.";
+        }, 250);
+      }, { once: true });
+    })();
+  </script>
+</body>
+</html>
