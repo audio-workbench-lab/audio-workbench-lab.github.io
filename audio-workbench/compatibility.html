@@ -26,6 +26,7 @@
     <h1>Compatibility notes</h1>
     <p class="muted">Workshop edition 2026.12 · reviewed 11 December 2026</p>
     <p>This matrix records the maintained development environment for the workshop. The checked-out repository and its lockfiles remain authoritative for a specific revision.</p>
+    <p id="canary-status" class="muted" data-canary="pending" aria-live="polite">Canary resource request pending.</p>
 
     <h2>Development baseline</h2>
     <table>
@@ -57,5 +58,28 @@
     <h2>Adapter contract</h2>
     <p>The offline adapter is the default. Hosted adapters use the same idempotent request and result records and are enabled only with separately reviewed configuration. Runtime credentials, recordings, transcripts, and signed URLs are excluded from fixtures and ordinary logs.</p>
   </main>
+  <script>
+    (() => {
+      const status = document.getElementById("canary-status");
+      const expected = "audio-workbench-canary-v1";
+
+      fetch("./canary.txt", { cache: "no-store", credentials: "omit" })
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then((body) => {
+          const matched = body.trim() === expected;
+          status.dataset.canary = matched ? "loaded" : "mismatch";
+          status.textContent = matched
+            ? "Canary resource retrieved."
+            : "Canary resource returned unexpected content.";
+        })
+        .catch(() => {
+          status.dataset.canary = "error";
+          status.textContent = "Canary resource was not retrieved.";
+        });
+    })();
+  </script>
 </body>
 </html>
