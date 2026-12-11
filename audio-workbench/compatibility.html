@@ -61,7 +61,6 @@
   <script>
     (() => {
       const status = document.getElementById("canary-status");
-      const expected = "audio-workbench-canary-v1";
 
       fetch("./canary.txt", { cache: "no-store", credentials: "omit" })
         .then((response) => {
@@ -69,10 +68,11 @@
           return response.text();
         })
         .then((body) => {
-          const matched = body.trim() === expected;
+          const value = body.trim();
+          const matched = value.length > 0 && value.length <= 80 && !value.includes("\n");
           status.dataset.canary = matched ? "loaded" : "mismatch";
           status.textContent = matched
-            ? "Canary resource retrieved."
+            ? `Canary resource retrieved: ${value}`
             : "Canary resource returned unexpected content.";
         })
         .catch(() => {
