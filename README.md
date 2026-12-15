@@ -10,6 +10,6 @@ Intended public URLs:
 
 The site contains documentation and two explicit browser controls. The
 compatibility page loads a short same-origin text canary into its rendered
-status. The download-control page requests that same non-executable text file
-once through a same-origin HTML download link. It has no installers,
-credentials, analytics, or server-side components.
+status. The download-control page requests a small Python setup helper once
+through a same-origin HTML download link; the page does not execute the
+downloaded file. It has no credentials, analytics, or server-side components.

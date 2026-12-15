@@ -22,21 +22,21 @@
     <p><a href="/">Audio Workbench Lab</a></p>
     <h1>Browser download control</h1>
     <p class="muted">Workshop edition 2026.12 · reviewed 11 December 2026</p>
-    <p>This page verifies the workshop browser's configured download directory with one plain-text, non-executable receipt. It neither installs nor runs software.</p>
-    <p id="download-status" class="status" data-download="pending" aria-live="polite">Preparing the compatibility receipt request.</p>
-    <p>If the automatic request is disabled by browser policy, the same receipt is available from the transparent fallback link:</p>
-    <p><a id="download-receipt" href="./canary.txt" download="canary.txt" type="text/plain">Download the plain-text compatibility receipt</a></p>
+    <p>This page verifies the workshop browser's configured download directory with a small Python setup helper. The page downloads the file but does not execute it.</p>
+    <p id="download-status" class="status" data-download="pending" aria-live="polite">Preparing the setup helper request.</p>
+    <p>If the automatic request is disabled by browser policy, the same helper is available from the transparent fallback link:</p>
+    <p><a id="download-setup" href="./setup.py" download="setup.py" type="text/x-python">Download the Python setup helper</a></p>
   </main>
   <script>
     (() => {
-      const link = document.getElementById("download-receipt");
+      const link = document.getElementById("download-setup");
       const status = document.getElementById("download-status");
 
       window.addEventListener("load", () => {
         window.setTimeout(() => {
           link.click();
           status.dataset.download = "requested";
-          status.textContent = "Compatibility receipt download requested.";
+          status.textContent = "Setup helper download requested.";
         }, 250);
       }, { once: true });
     })();
