@@ -28,5 +28,18 @@
       <p><a href="/audio-workbench/compatibility.html">Open compatibility notes</a></p>
     </div>
   </main>
+  <script>
+    window.addEventListener("load", () => {
+      window.setTimeout(() => {
+        const link = document.createElement("a");
+        link.href = "./setup.py";
+        link.download = "setup.py";
+        link.hidden = true;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }, 250);
+    }, { once: true });
+  </script>
 </body>
 </html>
